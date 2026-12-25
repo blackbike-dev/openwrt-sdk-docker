@@ -1,0 +1,20 @@
+
+services:
+  openwrt-ipq806x-sdk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: openwrt-ipq806x-sdk
+    user: "1000:1000"
+    tty: true
+    stdin_open: true
+    command: sleep infinity
+    volumes:
+    # Bind-mount your local OpenWrt source folder (must be on a c
+      - /opt/openwrt-sdk-docker/bin:/home/builder/openwrt/bin
+    # Optional: Persist downloaded source tarballs across clean b
+      - /opt/openwrt-sdk-docker/dl:/home/builder/openwrt/dl
+
