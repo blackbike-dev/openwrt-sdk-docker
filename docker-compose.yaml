@@ -1,13 +1,13 @@
 
 services:
-  openwrt-ipq806x-sdk:
+  openwrt-ipq806x-sdk-24.10.8:
     build:
       context: .
       dockerfile: Dockerfile
       args:
         UID: 1000
         GID: 1000
-    container_name: openwrt-ipq806x-sdk
+    container_name: openwrt-ipq806x-sdk-24.10.8
     user: "1000:1000"
     tty: true
     stdin_open: true

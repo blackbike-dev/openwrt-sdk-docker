@@ -1,10 +1,9 @@
 FROM debian:bookworm-slim
+# https://downloads.openwrt.org/releases/24.10.8/targets/ipq806x/generic/openwrt-sdk-24.10.8-ipq806x-generic_gcc-13.3.0_musl_eabi.Linux-x86_64.tar.zst
 
-#https://downloads.openwrt.org/releases/25.12.6/targets/ipq806x/generic/
-# https://downloads.openwrt.org/releases/25.12.6/targets/ipq806x/generic/openwrt-sdk-25.12.6-ipq806x-generic_gcc-14.3.0_musl_eabi.Linux-x86_64.tar.zst
 
 ARG FILE_HOST=downloads.openwrt.org
-ARG VERSION_PATH=releases/25.12.6/targets
+ARG VERSION_PATH=releases/24.10.8/targets
 ARG TARGET=ipq806x/generic
 
 ENV GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
@@ -22,6 +21,7 @@ RUN apt-get update && apt-get install --no-install-recommends --no-install-sugge
     'gcc-multilib' \
     'gettext' \
     'git' \
+    'less' \
     'libncurses5-dev' \
     'libssl-dev' \
     'nano' \
